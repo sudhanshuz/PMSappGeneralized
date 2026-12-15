@@ -15,8 +15,7 @@ RUN mkdir -p /app/target
 RUN cp /app/target/*.jar /app/target/application.jar
 
 # Create the final runtime image
-FROM openjdk:17
-
+FROM eclipse-temurin:17-jdk
 # Set the working directory inside the final image
 WORKDIR /app
 
