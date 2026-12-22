@@ -1,2 +1,2 @@
-let baseUrl="http://localhost:"
+let baseUrl="http://localhost"
 export default baseUrl;

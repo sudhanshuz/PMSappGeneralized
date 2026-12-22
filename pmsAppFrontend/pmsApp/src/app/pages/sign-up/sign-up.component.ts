@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from 'src/app/services/user.service';
 
 @Component({
@@ -7,33 +6,35 @@ import { UserService } from 'src/app/services/user.service';
   templateUrl: './sign-up.component.html',
   styleUrls: ['./sign-up.component.css']
 })
-export class SignUpComponent implements OnInit{
+export class SignUpComponent implements OnInit {
 
-  constructor(private userService :UserService, private snack:MatSnackBar){
+  constructor(private userService: UserService) {}
 
-  }
-  public User={
-    name:'', 
-    fullName:'',
-    contact:'',
-    email:'',
-    password:'',
-  }
-  ngOnInit(): void {
-      
-  }
+  public User = {
+    name: '',
+    fullName: '',
+    contact: '',
+    email: '',
+    password: '',
+  };
 
-  formSubmit(){
+  ngOnInit(): void {}
+
+  formSubmit() {
     this.userService.addUser(this.User).subscribe({
-      next: (v) => this.snack.open('successfully registered!! please Proceed with login','',{
-        duration:3000
-      }),
-      error: (e) => this.snack.open('something went wrong','',{
-        duration:3000
-      }),
+      next: () => alert('Successfully registered!! Please proceed with login'),
+
+      error: (e) => {
+        console.error('Registration failed:', e);
+        console.error('Status:', e.status);
+        console.error('Message:', e.message);
+        console.error('Backend response:', e.error);
+
+        alert('Something went wrong');
+      },
+
       complete: () => console.info('complete')
-      //handle the error here
-  });
+    });
   }
 }
 
